@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: 250 250 252;
+  --surface: 238 240 244;
+  --surface-elevated: 255 255 255;
+  --ink: 15 23 42;
+  --ink-muted: 71 85 105;
+  --accent: 37 99 235;
+  --accent-cyan: 6 182 212;
+  --accent-violet: 109 40 217;
+  --accent-steel: 59 130 246;
+  --danger: 220 38 38;
+  --ok: 22 163 74;
+  --grid-line: 148 163 184;
+  --rail-bg: 255 255 255 / 0.72;
+  --glass-border: 255 255 255 / 0.55;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: 8 12 22;
+  --surface: 21 28 42;
+  --surface-elevated: 28 36 54;
+  --ink: 241 245 249;
+  --ink-muted: 148 163 184;
+  --accent: 59 130 246;
+  --accent-cyan: 34 211 238;
+  --accent-violet: 139 92 246;
+  --accent-steel: 96 165 250;
+  --danger: 248 113 113;
+  --ok: 52 211 153;
+  --grid-line: 51 65 85;
+  --rail-bg: 15 23 42 / 0.78;
+  --glass-border: 255 255 255 / 0.08;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+html.presentation-text-zoom {
+  font-size: 200%;
+}
+
+body {
+  @apply bg-[rgb(var(--bg))] text-ink antialiased;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.22);
+  color: rgb(var(--ink));
+}
+
+.focus-ring {
+  @apply outline-none ring-2 ring-accent/40 ring-offset-2 ring-offset-[rgb(var(--bg))];
+}
