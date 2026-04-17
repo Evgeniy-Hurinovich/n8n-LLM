@@ -50,7 +50,7 @@ export function TimelineFlow({
               }`}
             >
               <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-surface-elevated font-mono text-[11px] text-accent ring-1 ring-ink/10 dark:ring-white/10">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-surface-elevated font-mono text-[22px] text-accent ring-1 ring-ink/10 dark:ring-white/10">
                   {active ? <Check className="h-4 w-4" /> : i + 1}
                 </span>
                 <div>
