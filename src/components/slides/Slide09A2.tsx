@@ -106,7 +106,11 @@ export function Slide09A2({ slideIndex }: SlideProps) {
   const onBusinessEffect = (id: string) => {
     const s = steps.find((x) => x.id === id);
     if (!s) return;
-    openDetail({ title: "Бизнес-эффект шага", body: s.effect as ReactNode });
+    openDetail({
+      title: "Бизнес-эффект шага",
+      body: s.effect as ReactNode,
+      imageSrc: id === "s3" ? "/analytics-types-diagram.png" : undefined,
+    });
   };
 
   return (

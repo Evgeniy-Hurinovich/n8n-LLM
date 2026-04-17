@@ -12,6 +12,7 @@ import {
 export type DetailPayload = {
   title: string;
   body: ReactNode;
+  imageSrc?: string;
 };
 
 type PresentationContextValue = {

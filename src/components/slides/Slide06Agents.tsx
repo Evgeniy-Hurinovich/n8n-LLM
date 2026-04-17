@@ -122,9 +122,10 @@ export function Slide06Agents({ slideIndex }: SlideProps) {
           const hoverShift = HOVER_TRANSFORM[a.id] ?? { tx: -50, ty: -50 };
           const baseShift = BASE_TRANSFORM[a.id] ?? { tx: -50, ty: -50 };
           return (
-            <motion.button
+            <motion.div
               key={a.id}
-              type="button"
+              role="button"
+              tabIndex={0}
               style={{
                 left: `calc(50% + ${ox}px)`,
                 top: `calc(50% + ${oy}px)`,
@@ -142,6 +143,12 @@ export function Slide06Agents({ slideIndex }: SlideProps) {
               onMouseEnter={() => setHover(a.id)}
               onMouseLeave={() => setHover(null)}
               onClick={() => setPick((p) => (p === a.id ? null : a.id))}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setPick((p) => (p === a.id ? null : a.id));
+                }
+              }}
               transition={{ duration: 0.2 }}
             >
               <div
@@ -188,7 +195,7 @@ export function Slide06Agents({ slideIndex }: SlideProps) {
                   </button>
                 </div>
               </div>
-            </motion.button>
+            </motion.div>
           );
         })}
       </div>

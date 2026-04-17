@@ -52,6 +52,8 @@ export function Slide03Compare({ slideIndex }: SlideProps) {
             уведомляет ответственных и создаёт задачу в трекере с кратким брифом.
           </p>
         ),
+        imageSrc: "/assistant-vs-agent-map.png",
+        imageAlt: "Схема сравнения ассистента и агента",
       },
     ],
     [],
